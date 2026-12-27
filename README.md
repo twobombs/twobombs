@@ -13,7 +13,30 @@ Independent researcher, `twobombs`
 
 ## Abstract
 
-ThereminQ is a containerised research stack for exact and approximate quantum circuit simulation built on the OpenCL-accelerated Qrack / PyQrack simulator [[1]](#ref-1), together with post-quantum cryptography (PQC) infrastructure and fully local agentic Ai tooling. Its working thesis is that quantum workloads scale more practically *horizontally*, as modular patches joined at seams, than *vertically* as one monolithic state vector. This report summarises the state of the project after the August to December 2026 cycle. The main results are: (i) a consolidated 20,000+ line simulation tool that reproduces IBM Nighthawk random-circuit-sampling releases bit for bit [[6]](#ref-6), extends them to multi-chip "cloverfield" models of the announced 520-qubit Nighthawk r3 and its two-chip 1,040-qubit system [[7]](#ref-7), and formalises the **Ghost Loom** architecture (Replica Ghost Loom, Gauge-Fixed Mean-Field Ghost Loom, and Heavy-Edge `QrackBridge`) with a universal quadratic cut-load law `F ≈ exp(-0.108 x²)`; (ii) cross-platform **LR-QAOA** benchmarking (5Q–156Q exact light-cone, ACE, `PyQrackIsing`) and **Modular FC LR-QAOA** reaching 93Q `p=5` on a single 40 GiB A100 at `r = 0.9005` (`5.0×` shot-matched `Helios-1`) [[9]](#ref-9), [[10]](#ref-10); (iii) **block-wise AQFT** scaling to **8,192 qubits** on a single L4 (`371.77 q/GiB`, `264.3×` dense statevector) [[12]](#ref-12); (iv) symmetry-sector trapped-ion **U(1) OTOCs** up to 64Q [[13]](#ref-13) and **quantum oracle sketching** [[11]](#ref-11); (v) an **Infleqtion Sqale** 80-physical / 30-logical-qubit neutral-atom digital twin [[14]](#ref-14) (100k-shot validated) extended via `architecture/squal` to **800 physical / 300 logical qubits** in 1D and 2D grids; (vi) a 1,080-site Kitaev Z₂ lattice-gauge emulation of a W7-X-like stellarator on 40 × 27-qubit manifolds and virtual holographic devices (**ER-GATE**, **CHRONO-FOLD**), all with machine-checked **Lean 4** certificates (zero `sorry`); (vii) the Wallfacer PQC enclave and a dual-stack ML-DSA web-ingress migration kit with 138 automated checks; (viii) a geometric sparse-inference engine with a PyQrack execution path; and (ix) a local-only recursive self-improvement research pipeline. All acceleration targets OpenCL and Vulkan; CUDA is not required.
+ThereminQ is a containerised research stack for exact and approximate quantum circuit simulation built on the OpenCL-accelerated Qrack / PyQrack simulator [[1]](#ref-1), alongside post-quantum cryptography (PQC) infrastructure and fully local agentic Ai tooling. Its working thesis is that quantum workloads scale more practically *horizontally*—as modular patches joined at seams—than *vertically* as one monolithic state vector.
+
+This report summarises the project's state after the August to December 2026 cycle. All GPU acceleration targets OpenCL and Vulkan; CUDA is not required.
+
+### Modular Architectures & Device Digital Twins
+
+- **IBM Nighthawk & Ghost Loom:** A consolidated 20,000+ line simulation tool that reproduces IBM Nighthawk random-circuit-sampling releases bit for bit [[6]](#ref-6), extends them to multi-chip "cloverfield" models of the announced 520-qubit Nighthawk r3 and two-chip 1,040-qubit system [[7]](#ref-7), and formalises the **Ghost Loom** architecture (Replica Ghost Loom, Gauge-Fixed Mean-Field Ghost Loom, and Heavy-Edge `QrackBridge`) with a universal quadratic cut-load law `F ≈ exp(-0.108 x²)`.
+- **Infleqtion Sqale Neutral-Atom Twin:** A 100k-shot validated 80-physical / 30-logical-qubit digital twin [[14]](#ref-14), extended via `architecture/squal` to **800 physical / 300 logical qubits** across 1D chains and 2D grids.
+
+### Algorithmic Frontiers & Scaling Benchmarks
+
+- **LR-QAOA & Modular FC Scaling:** Cross-platform 5Q–156Q benchmarking (exact light-cone, ACE, and `PyQrackIsing`), plus **Modular FC LR-QAOA** reaching 93Q `p=5` on a single 40 GiB A100 at `r = 0.9005` (`5.0×` shot-matched `Helios-1`) [[9]](#ref-9), [[10]](#ref-10).
+- **Block-Wise AQFT:** Tiled ACE, Ghost Loom, and `QrackBridge` implementations scaling to **8,192 qubits** on a single L4 GPU (`371.77 q/GiB`, `264.3×` dense statevector) [[12]](#ref-12).
+- **Scrambling & Oracle Sketching:** Symmetry-sector trapped-ion **U(1) OTOCs** up to 64Q [[13]](#ref-13) and circuit-level **quantum oracle sketching** (Boolean, state sketching, LS-SVM, and PCA) [[11]](#ref-11).
+
+### Lattice-Gauge Emulation, Virtual Devices & Lean 4 Verification
+
+- **Kitaev Z₂ Stellarator:** A 1,080-site lattice-gauge emulation of a W7-X-like stellarator partitioned across 40 × 27-qubit manifolds.
+- **Virtual Holographic Devices:** Formalised **ER-GATE** and **CHRONO-FOLD** testbeds; together with the stellarator, all three carry machine-checked **Lean 4** certificates (zero `sorry`).
+
+### Post-Quantum Infrastructure & Local Ai Stack
+
+- **ThereminQ-PQC:** The Wallfacer PQC enclave and a dual-stack ML-DSA web-ingress migration kit verified by 138 automated checks.
+- **HoloQubed & Autoresearch:** A geometric sparse-inference engine with a PyQrack execution path, and a local-only recursive self-improvement research pipeline.
 
 **Keywords:** quantum circuit simulation, Automatic Circuit Elision, Ghost Loom, modular quantum architectures, IBM Nighthawk, random circuit sampling, LR-QAOA, AQFT, Sqale neutral atoms, U(1) OTOC, Kitaev model, Lean 4, post-quantum cryptography, ML-DSA, sparse inference, OpenCL
 
